@@ -1,4 +1,4 @@
-import { MapPin, Phone, Mail, Clock3, Star } from "lucide-react";
+import { MapPin, Phone, Clock3, Star } from "lucide-react";
 import { images, restaurantInfo } from "../data.js";
 import Reveal from "./Reveal.jsx";
 
@@ -23,7 +23,7 @@ function Contact() {
         </Reveal>
 
         <Reveal delay={0.15} className="contact-map">
-          <img src={images.contact} alt="Rasraj Restaurant By Farmacy interior dining ambience" />
+          <img src={images.contact} alt="Kvell Bakery & Cafe dining ambience" />
           <div className="map-panel">
             <span className="map-path map-path--one" />
             <span className="map-path map-path--two" />
@@ -36,25 +36,25 @@ function Contact() {
       </div>
 
       <Reveal className="find-us">
-        <p className="eyebrow">Find Us In Jaipur</p>
+        <p className="eyebrow">Find Us In Siwan</p>
         <div className="location-cards">
           <article>
             <MapPin size={20} />
-            <h3>Rasraj By Farmacy</h3>
+            <h3>Kvell Bakery &amp; Cafe</h3>
             <p>{restaurantInfo.address}</p>
             <span>Main Branch</span>
           </article>
           <article>
             <Star size={20} />
-            <h3>Rating & Reviews</h3>
+            <h3>Rating &amp; Reviews</h3>
             <p>⭐ {restaurantInfo.rating} · {restaurantInfo.reviews} reviews</p>
             <span>{restaurantInfo.priceRange}</span>
           </article>
           <article>
             <Clock3 size={20} />
             <h3>Timings</h3>
-            <p>12 PM – 11 PM · All Days</p>
-            <span>Happy Hours 3–7 PM</span>
+            <p>10 AM – 10 PM · Fri–Wed</p>
+            <span>Closed on Thursday</span>
           </article>
         </div>
       </Reveal>
@@ -64,10 +64,10 @@ function Contact() {
           <Phone size={17} /> {restaurantInfo.phone}
         </span>
         <span>
-          <MapPin size={17} /> Hathroi Market, Ajmer Rd, Jaipur
+          <MapPin size={17} /> Nai Basti, Malviya Nagar, Siwan
         </span>
         <span>
-          <Clock3 size={17} /> Open daily · Closes 11 PM
+          <Clock3 size={17} /> Open Fri–Wed · 10 AM – 10 PM
         </span>
       </div>
     </section>

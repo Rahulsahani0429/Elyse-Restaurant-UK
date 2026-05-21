@@ -35,9 +35,9 @@ function Navbar() {
         Reservation
       </Link>
 
-      <Link className="brand" to="/" aria-label="Rasraj Restaurant By Farmacy home" onClick={() => setOpen(false)}>
-        <span>Rasraj</span>
-        <small>By Farmacy · Jaipur</small>
+      <Link className="brand" to="/" aria-label="Kvell Bakery & Cafe home" onClick={() => setOpen(false)}>
+        <span>Kvell</span>
+        <small>Bakery &amp; Cafe · Siwan</small>
       </Link>
 
       <nav className={`nav-links ${open ? "nav-links--open" : ""}`}>

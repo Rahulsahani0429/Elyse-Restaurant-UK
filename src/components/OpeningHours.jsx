@@ -8,21 +8,24 @@ function OpeningHours() {
         <p className="eyebrow">Always Welcoming You</p>
         <h2>Opening Hours</h2>
         <div className="hours-list">
-          <p>
-            <span>Monday – Sunday</span>
-            <strong>12 PM – 11 PM</strong>
-          </p>
-          <p>
-            <span>Happy Hours</span>
-            <strong>3 PM – 7 PM</strong>
-          </p>
+          {restaurantInfo.hours.map((h) => (
+            <p key={h.days}>
+              <span>{h.days}</span>
+              <strong>{h.time}</strong>
+            </p>
+          ))}
         </div>
         <p style={{ color: "var(--muted)", marginBottom: "28px", fontSize: "0.9rem" }}>
-          📍 Hathroi Market, 5, Ajmer Rd, Patel Colony, Jaipur 302001
+          📍 {restaurantInfo.address}
         </p>
         <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", justifyContent: "center" }}>
-          <a className="btn btn-gold" href="https://www.eazydiner.com" target="_blank" rel="noreferrer">
-            Reserve a Table
+          <a
+            className="btn btn-gold"
+            href={`https://wa.me/${restaurantInfo.whatsapp}?text=${encodeURIComponent(restaurantInfo.whatsappMsg)}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Reserve via WhatsApp
           </a>
           <a className="btn btn-outline" href={restaurantInfo.directionsLink} target="_blank" rel="noreferrer">
             Get Directions

@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 function Footer() {
   return (
     <footer className="footer">
-      <div className="footer-logo">Rasraj</div>
+      <div className="footer-logo">Kvell</div>
       <p style={{ color: "var(--gold)", fontFamily: "var(--serif)", fontStyle: "italic", marginBottom: 0 }}>
-        Restaurant By Farmacy · Jaipur
+        Bakery &amp; Cafe · Siwan, Bihar
       </p>
       <div className="footer-divider" />
       <div className="footer-grid">
@@ -18,26 +18,26 @@ function Footer() {
         </div>
         <div>
           <h3>Visit Us</h3>
-          <p>Hathroi Market, 5, Ajmer Rd</p>
-          <p>Patel Colony, Jaipur 302001</p>
-          <p>📞 073401 61616</p>
-          <p>⏰ Open daily · Closes 11 PM</p>
+          <p>Nai Basti, Malviya Nagar</p>
+          <p>Siwan, Bihar 841226</p>
+          <p>📞 091131 69939</p>
+          <p>⏰ Open Fri–Wed · 10 AM – 10 PM</p>
         </div>
         <div>
           <h3>Reserve a Table</h3>
-          <p>Book your table online via EazyDiner or call us directly. Walk-ins welcome during Happy Hours.</p>
+          <p>WhatsApp us or call directly to reserve your table. Dine-in, Takeaway &amp; No-contact delivery available.</p>
           <a
             className="btn btn-outline"
-            href="https://www.eazydiner.com"
+            href="https://wa.me/919113169939?text=Hi%20Kvell%20Bakery%20%26%20Cafe%2C%20I%20want%20to%20order%20food%20or%20reserve%20a%20table."
             target="_blank"
             rel="noreferrer"
           >
-            Book on EazyDiner
+            WhatsApp Us
           </a>
         </div>
       </div>
       <div className="copyright">
-        Copyright 2026 Rasraj Restaurant By Farmacy, Jaipur. All Rights Reserved. · Rating ⭐ 4.9 (742 reviews)
+        Copyright 2026 Kvell Bakery &amp; Cafe, Siwan, Bihar. All Rights Reserved. · Rating ⭐ 4.6 (75+ reviews)
       </div>
     </footer>
   );

@@ -9,24 +9,24 @@ import LuxuryCard from "../components/LuxuryCard.jsx";
 import ImageShowcase from "../components/ImageShowcase.jsx";
 import Reveal from "../components/Reveal.jsx";
 import MapSection from "../components/MapSection.jsx";
-import { banners, foodCollections, images, menuCards } from "../data.js";
+import { banners, foodCollections, images, menuCards, restaurantInfo } from "../data.js";
 
 function Home() {
   return (
     <PageTransition>
       <PageHero
-        eyebrow="Rasraj Restaurant By Farmacy"
-        title="Royal Flavours"
-        highlight="Of Jaipur"
-        copy="Where every bite feels like a royal feast. Experience authentic Indian flavours, premium ambience, curated thali, chaat, dosa, beverages, and family dining in the heart of Jaipur."
+        eyebrow="Kvell Bakery &amp; Cafe"
+        title="Fresh Flavours"
+        highlight="Of Siwan"
+        copy="Where fresh bakery, Indian flavours, and family dining come together in Siwan. Experience authentic Indian cuisine, premium bakery items, and warm hospitality."
         images={banners.home}
       />
       <MarqueeText />
       <ImageShowcase
-        eyebrow="Jaipur Specials"
+        eyebrow="Siwan Specials"
         title="Authentic"
         highlight="Indian Plates"
-        copy="From crispy chaats and fluffy dosas to royal thalis and indulgent desserts — every dish a celebration of Indian cuisine."
+        copy="From sizzling tandoori platters and rich curries to fresh-baked breads and indulgent desserts — every dish a celebration of Indian cuisine."
         items={foodCollections.indian}
       />
       <DiningSection />
@@ -36,12 +36,12 @@ function Home() {
           eyebrow="Chef's Selections"
           title="Signature"
           highlight="Dishes"
-          copy="A curated glimpse of the fragrant chaats, golden dosas, and royal thalis that define the Rasraj experience."
+          copy="A curated glimpse of the rich curries, golden tandoori items, and fresh bakery specials that define the Kvell experience."
         />
         <div className="card-grid three">
-          <LuxuryCard image={images.specialtyPlate} eyebrow="Popular" title="Rasraj Special Thali" text="Complete royal meal with dal, sabzi, roti, dessert and more." />
-          <LuxuryCard image={images.chef} eyebrow="Chef's Pick" title="Dahi Papdi Chaat" text="Crispy papdis with yogurt, tamarind, and mint chutneys." delay={0.08} />
-          <LuxuryCard image={images.menuPlate} eyebrow="Favourite" title="Masala Dosa" text="Golden crispy dosa stuffed with spiced potato masala." delay={0.16} />
+          <LuxuryCard image={images.specialtyPlate} eyebrow="Bakery" title="Fresh Daily Bakes" text="Premium quality cakes and baked goods made fresh every day." />
+          <LuxuryCard image={images.chef} eyebrow="Chef's Pick" title="Chicken Tikka Masala" text="Roasted chicken tikka in a creamy, spiced tomato sauce." delay={0.08} />
+          <LuxuryCard image={images.menuPlate} eyebrow="Favourite" title="Paneer Butter Masala" text="Rich and creamy paneer curry in a buttery tomato gravy." delay={0.16} />
         </div>
       </section>
 
@@ -58,20 +58,20 @@ function Home() {
 
       <ImageShowcase
         eyebrow="Sweet Endings"
-        title="Desserts &"
-        highlight="Beverages"
-        copy="Indulge in authentic Indian desserts, refreshing lassis, rose sharbat, and signature masala chai."
+        title="Desserts &amp;"
+        highlight="Bakery"
+        copy="Indulge in Gulab Jamun, Ice Cream, and freshly baked specialties from Kvell's bakery."
         items={[...foodCollections.iceCream, ...foodCollections.coffee]}
         columns="three"
       />
 
       <section className="page-section testimonials">
-        <SectionTitle eyebrow="Guest Love · 4.9 ⭐" title="Words From" highlight="Our Patrons" />
+        <SectionTitle eyebrow="Guest Love · 4.6 ⭐" title="Words From" highlight="Our Patrons" />
         <div className="card-grid three">
           {[
-            ["The Rasraj Thali is an absolute royal experience. Every morsel tells a story of Rajasthan!", "Priya S."],
-            ["Best dosa in Jaipur. The Mysore Masala is a must-try. Ambience is stunning!", "Rahul M."],
-            ["Loved every bite — from the chaat to the ghevar. LGBTQ+ friendly and so welcoming!", "Ananya K."]
+            ["The food at Kvell is absolutely amazing. The Chicken Tikka Masala is to die for!", "Priya S."],
+            ["Best bakery in Siwan! Fresh cakes and breads every day. Highly recommended.", "Rahul M."],
+            ["Loved the Paneer Handi and Garlic Naan. Family-friendly and great ambience!", "Ananya K."]
           ].map(([text, name], index) => (
             <Reveal key={name} delay={index * 0.08} className="quote-card">
               <Quote size={24} />
@@ -87,15 +87,20 @@ function Home() {
       <section className="page-section">
         <Reveal className="cta-card">
           <div>
-            <p className="eyebrow">Reserve Your Table · Jaipur</p>
-            <h2>Make Your Visit Feel <em>Royal</em></h2>
-            <p>Book your table on EazyDiner or call 073401 61616. Walk-ins welcome. Open till 11 PM daily.</p>
+            <p className="eyebrow">Reserve Your Table · Siwan</p>
+            <h2>Make Your Visit Feel <em>Special</em></h2>
+            <p>WhatsApp or call us directly at 091131 69939. Open Friday–Wednesday, 10 AM – 10 PM.</p>
           </div>
           <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
-            <a className="btn btn-gold" href="https://www.eazydiner.com" target="_blank" rel="noreferrer">
-              <CalendarDays size={16} /> Reserve on EazyDiner
+            <a
+              className="btn btn-gold"
+              href={`https://wa.me/${restaurantInfo.whatsapp}?text=${encodeURIComponent(restaurantInfo.whatsappMsg)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <CalendarDays size={16} /> Reserve via WhatsApp
             </a>
-            <a className="btn btn-outline" href="tel:07340161616">
+            <a className="btn btn-outline" href={restaurantInfo.phoneLink}>
               📞 Call Now
             </a>
           </div>

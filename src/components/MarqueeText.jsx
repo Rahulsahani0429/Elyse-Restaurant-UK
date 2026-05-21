@@ -1,8 +1,8 @@
 function MarqueeText() {
-  const text = "Authentic Indian Flavours · Royal Thali · Chaat · Dosa · Beverages · Jaipur";
+  const text = "Authentic Indian Flavours · Tandoori · Fresh Bakery · Curries · Siwan";
 
   return (
-    <section className="marquee-section" aria-label="Rasraj Restaurant highlights">
+    <section className="marquee-section" aria-label="Kvell Bakery & Cafe highlights">
       <div className="marquee-track">
         {[...Array(4)].map((_, index) => (
           <span key={index}>

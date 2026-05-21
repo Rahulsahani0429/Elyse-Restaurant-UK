@@ -9,7 +9,7 @@ import { banners, foodCollections, indianLocations } from "../data.js";
 function ContactPage() {
   return (
     <PageTransition>
-      <PageHero eyebrow="Contact" title="Find" highlight="Rasraj" copy="Visit us at Hathroi Market, Ajmer Road, Jaipur. Reserve a table, explore the menu, or simply drop by — we'd love to host you." images={banners.contact} />
+      <PageHero eyebrow="Contact" title="Find" highlight="Kvell" copy="Visit us at Nai Basti, Malviya Nagar, Siwan, Bihar. Reserve a table, explore the menu, or simply drop by — we'd love to host you." images={banners.contact} />
       <section className="page-section contact-grid contact-grid--page">
         <Reveal className="contact-form-wrap">
           <p className="eyebrow">Contact Us</p>

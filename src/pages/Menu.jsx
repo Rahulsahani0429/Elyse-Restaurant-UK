@@ -3,10 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import PageTransition from "../components/PageTransition.jsx";
 import PageHero from "../components/PageHero.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
-import LuxuryCard from "../components/LuxuryCard.jsx";
-import ImageShowcase from "../components/ImageShowcase.jsx";
 import Reveal from "../components/Reveal.jsx";
-import { banners, foodCollections, menuCategories, rasrajMenu, menuItems } from "../data.js";
+import { banners, menuCategories, rasrajMenu, restaurantInfo } from "../data.js";
+
+const FALLBACK_IMG = "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80";
 
 function Menu() {
   const [activeTab, setActiveTab] = useState("All");
@@ -19,20 +19,20 @@ function Menu() {
   return (
     <PageTransition>
       <PageHero
-        eyebrow="Rasraj Restaurant By Farmacy"
-        title="Menu"
-        highlight="Highlights"
-        copy="From crispy chaats and golden dosas to royal Rajasthani thalis and indulgent desserts — explore our authentic Indian menu."
+        eyebrow="Kvell Bakery &amp; Cafe"
+        title="Our"
+        highlight="Menu"
+        copy="From fresh-baked breads and rich Indian curries to sizzling tandoori platters and sweet desserts — explore the full Kvell menu."
         images={banners.menu}
       />
 
-      {/* ── Premium Menu Highlights ─────────────────────────────────── */}
+      {/* ── Full Menu Grid ──────────────────────────────────────────── */}
       <section className="page-section">
         <SectionTitle
-          eyebrow="Our Full Menu"
+          eyebrow="Full Menu"
           title="Crafted With"
           highlight="Authenticity"
-          copy="Every dish at Rasraj is inspired by India's rich culinary heritage. Browse by category and find your next favourite."
+          copy="Every dish at Kvell is made with fresh ingredients and authentic Indian spices. Browse by category below."
         />
 
         {/* Filter Tabs */}
@@ -72,11 +72,11 @@ function Menu() {
                 <div className="rasraj-card-image">
                   <img
                     src={item.image}
-                    alt={`${item.name} – authentic Indian dish at Rasraj Restaurant`}
+                    alt={`${item.name} – authentic dish at Kvell Bakery & Cafe`}
                     loading="lazy"
                     onError={(e) => {
                       e.currentTarget.onerror = null;
-                      e.currentTarget.src = "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80";
+                      e.currentTarget.src = FALLBACK_IMG;
                     }}
                   />
                   <div className="rasraj-card-overlay" />
@@ -105,50 +105,29 @@ function Menu() {
         </p>
       </section>
 
-      {/* ── Classic menu board ──────────────────────────────────────── */}
-      <section className="page-section">
-        <SectionTitle eyebrow="Chef's Picks" title="Must-Try" highlight="Items" />
-        <div className="menu-board menu-board--page">
-          <div className="menu-columns">
-            {menuItems.map((item, index) => (
-              <Reveal className="menu-item" key={item.name} delay={index * 0.04}>
-                <div className="menu-row">
-                  <h3>{item.name}</h3><span /><strong>{item.price}</strong>
-                </div>
-                <p>{item.desc}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <ImageShowcase
-        eyebrow="More Dishes"
-        title="Indian Food,"
-        highlight="Snacks & Sweets"
-        copy="A rich visual selection covering desi snacks, Rajasthani specials, South Indian delights, and refreshing beverages."
-        items={[
-          ...foodCollections.indian,
-          ...foodCollections.fastFood,
-          ...foodCollections.iceCream,
-          ...foodCollections.coffee
-        ]}
-      />
-
+      {/* ── Bottom CTA ──────────────────────────────────────────────── */}
       <section className="page-section split-section">
         <Reveal className="wine-card">
-          <p className="eyebrow">All You Can Eat</p>
-          <h2>Unlimited <em>Thali Experience</em></h2>
-          <p>Our Premium Unlimited Thali at ₹1,200 gives you an all-you-can-eat royal feast of 12+ dishes — dal, sabzi, roti, rice, dessert and more. The ultimate Rasraj experience for the whole family.</p>
+          <p className="eyebrow">Visit Us</p>
+          <h2>Dine-in &amp; <em>Takeaway</em></h2>
+          <p>
+            Enjoy a premium dine-in experience or order for takeaway. No-contact delivery also available.
+            Located at Nai Basti, Malviya Nagar, Siwan, Bihar.
+          </p>
         </Reveal>
         <Reveal className="cta-card stacked">
           <h2>Reserve Your Table</h2>
-          <p>Book via EazyDiner or call us directly at 073401 61616. Open till 11 PM daily.</p>
+          <p>WhatsApp or call us directly at <strong>091131 69939</strong>. Open Friday–Wednesday, 10 AM – 10 PM.</p>
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-            <a className="btn btn-gold" href="https://www.eazydiner.com" target="_blank" rel="noreferrer">
-              Book on EazyDiner
+            <a
+              className="btn btn-gold"
+              href={`https://wa.me/${restaurantInfo.whatsapp}?text=${encodeURIComponent(restaurantInfo.whatsappMsg)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              💬 WhatsApp Us
             </a>
-            <a className="btn btn-outline" href="tel:07340161616">
+            <a className="btn btn-outline" href={restaurantInfo.phoneLink}>
               📞 Call Now
             </a>
           </div>
