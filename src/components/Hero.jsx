@@ -16,17 +16,23 @@ function Hero() {
         >
           <span className="slide-count">01 / 03</span>
           <h1>
-            <span>Elegance Retreat</span>
-            <em>Restaurant</em>
+            <span>Kvell</span>
+            <em>Bakery & Cafe</em>
           </h1>
           <p>
-            Welcome to our restaurant, where culinary artistry meets exceptional dining
-            experiences. At Elegencia, every course is composed with ceremony, flame,
-            and a quiet devotion to detail.
+            Where fresh bakery, Indian flavours, and family dining come together in Siwan.
           </p>
-          <Link className="btn btn-outline" to="/about">
-            View More
-          </Link>
+          <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '2rem' }}>
+            <Link className="btn btn-gold" to="/menu">
+              View Menu
+            </Link>
+            <a className="btn btn-outline" href="tel:09113169939">
+              Call Now
+            </a>
+            <a className="btn btn-outline" href="https://maps.google.com/?q=Kvell+Restaurant+and+Bakery+Nai+Basti+Malviya+Nagar+Siwan+Bihar" target="_blank" rel="noreferrer">
+              Get Directions
+            </a>
+          </div>
         </motion.div>
 
         <motion.div

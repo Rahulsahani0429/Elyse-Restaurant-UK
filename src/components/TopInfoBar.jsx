@@ -1,14 +1,13 @@
 const INFO_ITEMS = [
-  "⭐ 4.9 Rated Restaurant in Jaipur",
-  "742+ Happy Reviews",
-  "₹200–₹1,200 Per Person",
-  "Open Till 11 PM",
-  "Reserve Table Available",
-  "📞 Call: 073401 61616",
-  "📍 Hathroi Market, Ajmer Road, Jaipur",
-  "🌿 Pure Veg Menu Options Available",
-  "😊 LGBTQ+ Friendly · Women-Owned",
-  "🎉 Happy Hours: 3 PM – 7 PM",
+  "⭐ 4.6 Rated in Siwan",
+  "75+ Reviews",
+  "₹1–₹400 Per Person",
+  "Dine-in Available",
+  "Takeaway Available",
+  "No-contact Delivery",
+  "Call: 091131 69939",
+  "Location: Nai Basti, Malviya Nagar, Siwan",
+  "Bakery & Cafe",
 ];
 
 // Duplicate for seamless infinite loop

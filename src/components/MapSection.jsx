@@ -8,12 +8,12 @@ function MapSection() {
     <section className="map-section page-section" id="location">
       <Reveal>
         <div className="section-title centered">
-          <p className="eyebrow">Find Us In Jaipur</p>
+          <p className="eyebrow">Find Us In Siwan</p>
           <h2>
             Our <em>Location</em>
           </h2>
           <p>
-            Located in the heart of Jaipur's Hathroi Market, Rasraj is easy to reach and impossible to forget.
+            Located in Nai Basti, Malviya Nagar, Siwan, Kvell Bakery & Cafe is easy to reach and impossible to forget.
           </p>
         </div>
       </Reveal>
@@ -28,8 +28,8 @@ function MapSection() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
             <iframe
-              title="Rasraj Restaurant By Farmacy – Google Maps"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.197890124498!2d75.80096287534977!3d26.91397867665538!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db64c77c42f57%3A0x92a3bb5bf54490e3!2sRasraj%20Restaurant%20By%20Farmacy!5e0!3m2!1sen!2sin!4v1716278400000!5m2!1sen!2sin"
+              title="Kvell Bakery & Cafe – Google Maps"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114515.15814526685!2d84.28186196232746!3d26.22353381669466!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3992f8a8bb2a2817%3A0xeab50d8ab5b4a07a!2sSiwan%2C%20Bihar!5e0!3m2!1sen!2sin!4v1716278400000!5m2!1sen!2sin"
               width="100%"
               height="100%"
               style={{ border: 0, display: "block" }}
@@ -47,8 +47,8 @@ function MapSection() {
               <MapPin size={22} />
             </div>
             <div>
-              <h3>Rasraj Restaurant</h3>
-              <p className="map-info-subtitle">By Farmacy · Jaipur</p>
+              <h3>{restaurantInfo.name}</h3>
+              <p className="map-info-subtitle">{restaurantInfo.category}</p>
             </div>
           </div>
 
@@ -73,11 +73,7 @@ function MapSection() {
             </li>
             <li>
               <Clock3 size={16} />
-              <span>Open daily · 12 PM – 11 PM</span>
-            </li>
-            <li>
-              <Clock3 size={16} />
-              <span>🎉 Happy Hours · 3 PM – 7 PM</span>
+              <span>{restaurantInfo.openTime}</span>
             </li>
           </ul>
 
@@ -99,12 +95,12 @@ function MapSection() {
               <Navigation size={16} /> Get Directions
             </a>
             <a
-              href="https://www.eazydiner.com"
+              href={restaurantInfo.reservation}
               target="_blank"
               rel="noreferrer"
               className="btn btn-outline"
             >
-              Reserve Table
+              Order / Reserve
             </a>
           </div>
         </Reveal>

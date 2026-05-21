@@ -49,10 +49,10 @@ function App() {
         {/* ── Sticky WhatsApp Float */}
         <a
           className="whatsapp-float"
-          href="https://wa.me/917340161616?text=Hi%20Rasraj%20Restaurant%2C%20I%20want%20to%20reserve%20a%20table."
+          href="https://wa.me/919113169939?text=Hi%20Kvell%20Bakery%20%26%20Cafe%2C%20I%20want%20to%20order%20food%20or%20reserve%20a%20table."
           target="_blank"
           rel="noreferrer"
-          aria-label="Chat on WhatsApp – Rasraj Restaurant"
+          aria-label="Chat on WhatsApp – Kvell Bakery & Cafe"
           title="WhatsApp Us"
         >
           <MessageCircle size={22} />
@@ -62,9 +62,9 @@ function App() {
         {/* ── Sticky Call Float */}
         <a
           className="call-float"
-          href="tel:07340161616"
-          aria-label="Call Rasraj Restaurant – 073401 61616"
-          title="Call 073401 61616"
+          href="tel:09113169939"
+          aria-label="Call Kvell Bakery & Cafe – 091131 69939"
+          title="Call 091131 69939"
         >
           <Phone size={20} />
           <span className="float-label">Call Us</span>
