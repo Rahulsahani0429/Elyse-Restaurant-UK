@@ -1,42 +1,56 @@
 import { Link } from "react-router-dom";
-import { Crown, Flame, Gem, Sparkles } from "lucide-react";
+import { Crown, Flame, Fish, Sparkles, Leaf, Award } from "lucide-react";
 import PageTransition from "../components/PageTransition.jsx";
 import PageHero from "../components/PageHero.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
 import LuxuryCard from "../components/LuxuryCard.jsx";
 import ImageShowcase from "../components/ImageShowcase.jsx";
 import Reveal from "../components/Reveal.jsx";
-import { banners, foodCollections, images } from "../data.js";
+import { banners, foodCollections, images, foodImages } from "../data.js";
 
 function About() {
   return (
     <PageTransition>
       <PageHero
         eyebrow="Our Story"
-        title="A Dining House"
-        highlight="Of Fresh Flavours"
-        copy="Where fresh bakery, Indian flavours, and family dining come together in Siwan. Experience authentic Indian cuisine and premium bakery items."
+        title="Where Tradition Meets"
+        highlight="Fine Dining"
+        copy="Elyse Restaurant brings together authentic Turkish traditions, Mediterranean flavours and modern fine dining in the heart of Lyndhurst, Hampshire."
         images={banners.about}
       />
 
       <section className="page-section split-section">
         <Reveal className="story-copy">
+          <span className="gold-rule" />
           <p className="eyebrow">Our Journey</p>
-          <h2>Born From A <em>Passion</em></h2>
-          <p>Kvell Bakery &amp; Cafe was founded with a simple dream: to bring authentic Indian flavours and freshly baked goods to the heart of Siwan with warm hospitality and honest food.</p>
-          <p>From rich curries and tandoori platters to fresh breads and sweet desserts, every dish is crafted with love, sourced with care, and served with a smile.</p>
+          <h2>Born From A <em>Passion</em> For Turkish Cuisine</h2>
+          <p>
+            Elyse Restaurant was founded with a singular vision: to bring the authentic heart of Turkish
+            and Mediterranean cuisine to the New Forest. Our kitchen draws on centuries of culinary tradition,
+            combining time-honoured recipes with premium British ingredients.
+          </p>
+          <p style={{ color: "var(--muted)", lineHeight: 1.85 }}>
+            From our charcoal grills and slow-cooked lamb signatures to fresh daily seafood and
+            handcrafted mezze — every dish at Elyse is a celebration of flavour, heritage and craft.
+            We are proud to serve one of Hampshire's most distinctive dining experiences.
+          </p>
         </Reveal>
-        <LuxuryCard image={images.contact} eyebrow="Our Values" title="Authentic · Fresh · Welcoming" text="A family-friendly restaurant celebrating India's culinary diversity. Located in Nai Basti, Malviya Nagar, Siwan, Bihar." />
+        <LuxuryCard
+          image={images.dining}
+          eyebrow="Our Restaurant"
+          title="Luxury Turkish & Mediterranean"
+          text="Fine dining in a warm, elegant setting in the heart of Lyndhurst, Hampshire — 16 High Street SO43 7BD."
+        />
       </section>
 
       <section className="page-section">
-        <SectionTitle eyebrow="Values" title="What We" highlight="Stand For" />
+        <SectionTitle eyebrow="Our Values" title="What We" highlight="Stand For" />
         <div className="feature-grid four">
           {[
-            [Crown, "Warm Hospitality", "Warm, inclusive, and attentive service for every guest."],
-            [Flame, "Authentic Flavours", "Traditional recipes crafted with fresh, quality ingredients."],
-            [Gem, "Fresh Bakery", "Freshly baked breads, cakes, and pastries every day."],
-            [Sparkles, "Family First", "A welcoming space for families, friends, and celebrations."]
+            [Crown, "Premium Ingredients", "We source only the finest ingredients — from British lamb and aged beef to daily-fresh seafood."],
+            [Flame, "Charcoal Mastery", "Centuries-old charcoal grilling techniques, perfected in our specialist grill kitchen."],
+            [Fish, "Fresh Daily Seafood", "Our seafood is sourced daily — grilled, poached and presented with Mediterranean precision."],
+            [Sparkles, "Luxury Experience", "Every detail — from the table setting to the final dessert — is crafted for excellence."],
           ].map(([Icon, title, text], index) => (
             <Reveal className="feature-card" key={title} delay={index * 0.06}>
               <Icon size={24} />
@@ -48,13 +62,13 @@ function About() {
       </section>
 
       <section className="page-section timeline-section">
-        <SectionTitle eyebrow="Milestones" title="Kvell" highlight="Timeline" />
+        <SectionTitle eyebrow="Milestones" title="The Elyse" highlight="Story" />
         <div className="timeline">
           {[
-            "Kvell opens in Nai Basti, Malviya Nagar, Siwan",
-            "Expanded menu with fresh bakery items and tandoor specials",
-            "Dine-in, Takeaway & No-contact delivery launched",
-            "2026: 75+ five-star reviews and counting"
+            "Elyse Restaurant opens at 16 High Street, Lyndhurst SO43 7BD",
+            "Premium charcoal grill kitchen and fresh seafood programme launched",
+            "Awarded 5.0 ★ Google Rating — recognised as Hampshire's finest Turkish dining",
+            "2026: 200+ five-star reviews and consistently full every weekend"
           ].map((item, index) => (
             <Reveal className="timeline-item" key={item} delay={index * 0.08}>
               <span>{String(index + 1).padStart(2, "0")}</span>
@@ -65,28 +79,31 @@ function About() {
       </section>
 
       <section className="page-section">
-        <SectionTitle eyebrow="Gallery" title="Our" highlight="Dining Experience" />
+        <SectionTitle eyebrow="Gallery" title="The Elyse" highlight="Experience" />
         <div className="gallery-strip">
-          {[images.dining, images.hero, images.chef, images.contact].map((image) => (
-            <img key={image} src={image} alt="Kvell Bakery & Cafe dining experience" />
+          {[images.dining, images.grill, images.chef, images.contact].map((image) => (
+            <img key={image} src={image} alt="Elyse Restaurant dining experience" loading="lazy" />
           ))}
         </div>
       </section>
 
       <ImageShowcase
-        eyebrow="Cuisine Range"
-        title="Indian, Tandoori,"
-        highlight="Bakery &amp; Sweets"
-        copy="Kvell carries rich Indian curries, sizzling tandoori platters, fresh-baked goods, and sweet desserts with the same premium quality."
-        items={[foodCollections.indian[0], foodCollections.indian[1], foodCollections.fastFood[0], foodCollections.iceCream[0]]}
+        eyebrow="Explore Our Menu"
+        title="Turkish, Mediterranean &"
+        highlight="Beyond"
+        copy="From cold mezze and hot tapas to charcoal-grilled classics and the freshest seafood — the Elyse menu is a journey through the finest flavours of Turkey and the Mediterranean."
+        items={[foodCollections.turkish[0], foodCollections.turkish[1], foodCollections.tapas[0], foodCollections.desserts[0]]}
       />
 
       <section className="page-section">
         <Reveal className="cta-card">
           <div>
-            <p className="eyebrow">Why Choose Kvell</p>
-            <h2>Family Dining, <em>Authentic Food</em></h2>
-            <p>Dine-in, takeaway, or no-contact delivery. Fresh bakery, rich curries, and tandoori platters in the heart of Siwan.</p>
+            <p className="eyebrow">Experience Elyse</p>
+            <h2>Luxury Dining, <em>Exceptional Flavours</em></h2>
+            <p>
+              Reserve your table at Elyse Restaurant. Available for lunch, dinner and private events.
+              16 High Street, Lyndhurst SO43 7BD.
+            </p>
           </div>
           <Link className="btn btn-gold" to="/reservation">Reserve Your Table</Link>
         </Reveal>

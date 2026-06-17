@@ -1,13 +1,14 @@
 const INFO_ITEMS = [
-  "⭐ 4.6 Rated in Siwan",
-  "75+ Reviews",
-  "₹1–₹400 Per Person",
-  "Dine-in Available",
-  "Takeaway Available",
-  "No-contact Delivery",
-  "Call: 091131 69939",
-  "Location: Nai Basti, Malviya Nagar, Siwan",
-  "Bakery & Cafe",
+  "⭐ 5.0 Rated · Elyse Restaurant",
+  "Luxury Turkish & Mediterranean Fine Dining",
+  "📍 16 High Street, Lyndhurst SO43 7BD",
+  "📞 +44 23 8251 3220",
+  "Premium Charcoal Grills",
+  "Fresh Seafood Daily",
+  "Signature Turkish Dishes",
+  "Handcrafted Desserts",
+  "Private Dining Available",
+  "Open Lunch & Dinner · 7 Days",
 ];
 
 // Duplicate for seamless infinite loop

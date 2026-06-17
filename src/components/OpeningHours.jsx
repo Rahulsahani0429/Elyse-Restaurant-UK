@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Reveal from "./Reveal.jsx";
 import { restaurantInfo } from "../data.js";
 
@@ -19,16 +20,14 @@ function OpeningHours() {
           📍 {restaurantInfo.address}
         </p>
         <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", justifyContent: "center" }}>
-          <a
+          <Link
             className="btn btn-gold"
-            href={`https://wa.me/${restaurantInfo.whatsapp}?text=${encodeURIComponent(restaurantInfo.whatsappMsg)}`}
-            target="_blank"
-            rel="noreferrer"
+            to="/reservation"
           >
-            Reserve via WhatsApp
-          </a>
-          <a className="btn btn-outline" href={restaurantInfo.directionsLink} target="_blank" rel="noreferrer">
-            Get Directions
+            Reserve Table
+          </Link>
+          <a className="btn btn-outline" href={restaurantInfo.phoneLink}>
+            📞 {restaurantInfo.phone}
           </a>
         </div>
       </Reveal>

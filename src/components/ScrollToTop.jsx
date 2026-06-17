@@ -5,7 +5,8 @@ function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
+    // Use instant scroll to avoid visual jump on page navigation
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname]);
 
   return null;

@@ -7,8 +7,8 @@ const links = [
   ["About", "/about"],
   ["Menu", "/menu"],
   ["Chef", "/chef"],
-  ["Portfolio", "/portfolio"],
-  ["Blogs", "/blogs"]
+  ["Gallery", "/portfolio"],
+  ["Blog", "/blogs"]
 ];
 
 const dropdown = [
@@ -32,12 +32,12 @@ function Navbar() {
   return (
     <header className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
       <Link className="reservation-link" to="/reservation" onClick={() => setOpen(false)}>
-        Reservation
+        Reserve Table
       </Link>
 
-      <Link className="brand" to="/" aria-label="Kvell Bakery & Cafe home" onClick={() => setOpen(false)}>
-        <span>Kvell</span>
-        <small>Bakery &amp; Cafe · Siwan</small>
+      <Link className="brand" to="/" aria-label="Elyse Restaurant home" onClick={() => setOpen(false)}>
+        <span>Elyse</span>
+        <small>Restaurant · Lyndhurst</small>
       </Link>
 
       <nav className={`nav-links ${open ? "nav-links--open" : ""}`}>
@@ -48,7 +48,7 @@ function Navbar() {
         ))}
         <div className="nav-dropdown">
           <button type="button">
-            Pages <ChevronDown size={13} />
+            More <ChevronDown size={13} />
           </button>
           <div className="dropdown-menu">
             {dropdown.map(([label, target]) => (

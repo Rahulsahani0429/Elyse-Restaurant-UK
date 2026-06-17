@@ -1868,3 +1868,1013 @@ h2 {
     top: 26px;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   ELYSE HERO SECTION
+══════════════════════════════════════════════════════════════ */
+
+.elyse-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 160px clamp(20px, 5vw, 74px) 110px;
+  isolation: isolate;
+}
+
+.elyse-hero__bg {
+  position: absolute;
+  inset: -10%;
+  z-index: -2;
+  will-change: transform;
+}
+
+.elyse-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.9) contrast(1.05) saturate(1.1);
+}
+
+.elyse-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom,
+      rgba(2, 13, 18, 0.42) 0%,
+      rgba(2, 13, 18, 0.55) 45%,
+      rgba(2, 13, 18, 0.72) 100%),
+    radial-gradient(ellipse at center, transparent 30%, rgba(2, 13, 18, 0.3) 100%);
+}
+
+.elyse-hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  text-align: center;
+}
+
+.elyse-hero__content h1 {
+  margin: 16px 0 22px;
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: clamp(3.4rem, 8vw, 8rem);
+  font-weight: 700;
+  line-height: 0.9;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
+}
+
+.elyse-hero__sub {
+  max-width: 680px;
+  margin: 0 auto 32px;
+  color: rgba(247, 242, 232, 0.9);
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  line-height: 1.85;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.elyse-hero__btns {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.elyse-hero__rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: rgba(247, 242, 232, 0.82);
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+/* Floating particles */
+.hero-particle {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particle-float var(--dur, 4s) ease-in-out infinite alternate;
+}
+
+@keyframes particle-float {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.12; }
+  50% { transform: translateY(-22px) rotate(90deg); opacity: 0.28; }
+  100% { transform: translateY(0) rotate(180deg); opacity: 0.12; }
+}
+
+/* Scroll hint */
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  color: rgba(247, 242, 232, 0.5);
+  animation: bounce-hint 2s ease-in-out infinite;
+}
+
+@keyframes bounce-hint {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+@media (max-width: 767px) {
+  .elyse-hero {
+    min-height: 95vh;
+    padding-top: 128px;
+  }
+  .elyse-hero__content h1 {
+    font-size: clamp(2.6rem, 12vw, 4.5rem);
+    line-height: 0.93;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ELYSE ABOUT SECTION
+══════════════════════════════════════════════════════════════ */
+
+.elyse-about__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 100px);
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.elyse-about__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.elyse-feature-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 1px solid rgba(214, 165, 92, 0.35);
+  border-radius: 999px;
+  background: rgba(214, 165, 92, 0.08);
+  color: var(--gold-light);
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  font-style: italic;
+  backdrop-filter: blur(10px);
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.elyse-feature-pill:hover {
+  background: rgba(214, 165, 92, 0.16);
+  border-color: rgba(214, 165, 92, 0.6);
+}
+
+.elyse-about__gallery {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+
+.elyse-about__img-main {
+  position: relative;
+  height: clamp(280px, 35vw, 440px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+}
+
+.elyse-about__img-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.elyse-about__img-main:hover img {
+  transform: scale(1.06);
+}
+
+.elyse-about__img-secondary {
+  position: relative;
+  height: clamp(160px, 18vw, 220px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.elyse-about__img-secondary img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.elyse-about__img-secondary:hover img {
+  transform: scale(1.06);
+}
+
+.elyse-about__glass-card {
+  position: absolute;
+  right: -20px;
+  top: 32%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 22px;
+  border: 1px solid rgba(214, 165, 92, 0.4);
+  background: rgba(7, 18, 23, 0.85);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(214, 165, 92, 0.12);
+  text-align: center;
+  z-index: 3;
+}
+
+.elyse-about__glass-card strong {
+  color: var(--gold-light);
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.elyse-about__glass-card span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .elyse-about__inner {
+    grid-template-columns: 1fr;
+  }
+  .elyse-about__glass-card {
+    right: 12px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ELYSE TESTIMONIALS
+══════════════════════════════════════════════════════════════ */
+
+.elyse-testimonials {
+  overflow: hidden;
+}
+
+.elyse-reviews-track {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  min-height: 280px;
+}
+
+.elyse-review-card {
+  position: absolute;
+  inset: 0;
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(7, 18, 23, 0.92), rgba(2, 13, 18, 0.85));
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(18px);
+  pointer-events: none;
+}
+
+.elyse-review-card.is-active {
+  pointer-events: auto;
+}
+
+.elyse-review-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--black);
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ELYSE MENU CARDS – BASE
+══════════════════════════════════════════════════════════════ */
+
+.elyse-tabs {
+  margin-bottom: 44px;
+}
+
+.elyse-tabs button {
+  border-radius: 40px;
+  transition: background 0.25s, color 0.25s, transform 0.2s, box-shadow 0.2s;
+}
+
+.elyse-tabs button:hover,
+.elyse-tabs button.is-active {
+  color: var(--black);
+  background: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(214, 165, 92, 0.35);
+}
+
+.elyse-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 26px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* ── Base card styles */
+.elyse-menu-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(7, 18, 23, 0.9), rgba(2, 13, 18, 0.8));
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(14px);
+  transition: transform 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
+  cursor: default;
+}
+
+.elyse-card-image {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.elyse-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s ease;
+}
+
+.elyse-menu-card:hover .elyse-card-image img {
+  transform: scale(1.09);
+}
+
+.elyse-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(2, 13, 18, 0.75));
+  pointer-events: none;
+}
+
+.elyse-card-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.elyse-card-body {
+  padding: 22px 24px 26px;
+}
+
+.elyse-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.elyse-card-top h3 {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.elyse-price {
+  flex-shrink: 0;
+  color: var(--gold-light);
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.elyse-card-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   11 UNIQUE CATEGORY CARD DESIGNS
+══════════════════════════════════════════════════════════════ */
+
+/* 1. Cold Tapas – Horizontal luxury with left-slide reveal */
+.card--cold-tapas {
+  border-radius: 2px;
+  border-left: 3px solid rgba(100, 210, 200, 0.45);
+}
+.card--cold-tapas:hover {
+  border-left-color: var(--gold-light);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.55), -4px 0 20px rgba(100, 210, 200, 0.18);
+  transform: translateX(4px) translateY(-6px);
+}
+.card--cold-tapas .elyse-card-image {
+  height: 200px;
+}
+
+/* 2. Hot Tapas – Masonry-style, staggered heights, warm glow */
+.card--hot-tapas {
+  border-top: 2px solid rgba(255, 120, 50, 0.4);
+}
+.card--hot-tapas:hover {
+  border-top-color: #ff8c42;
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.5), 0 -4px 20px rgba(255, 120, 50, 0.2);
+  transform: translateY(-8px);
+}
+.card--hot-tapas .elyse-card-image {
+  height: 240px;
+}
+
+/* 3. Signature Dishes – Large 3D-lift showcase */
+.card--signature {
+  border: 1px solid rgba(214, 165, 92, 0.45);
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+.card--signature:hover {
+  border-color: var(--gold-light);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6), 0 0 40px rgba(214, 165, 92, 0.22);
+  transform: translateY(-10px) rotateX(2deg) rotateY(-1deg);
+}
+.card--signature .elyse-card-image {
+  height: 260px;
+}
+.card--signature .elyse-card-body {
+  padding: 26px 28px 30px;
+}
+.card--signature .elyse-card-top h3 {
+  font-size: 1.22rem;
+}
+
+/* 4. Charcoal Classics – Dark premium with fire glow */
+.card--charcoal {
+  background: linear-gradient(145deg, rgba(18, 8, 2, 0.95), rgba(30, 12, 4, 0.88));
+  border: 1px solid rgba(180, 70, 20, 0.3);
+}
+.card--charcoal:hover {
+  border-color: rgba(255, 140, 50, 0.7);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 100, 20, 0.18), 0 0 80px rgba(255, 60, 0, 0.08);
+  transform: translateY(-8px);
+}
+.card--charcoal .elyse-card-image {
+  height: 250px;
+}
+.card--charcoal .elyse-price {
+  color: #ff9a3c;
+}
+
+/* 5. Chef's Pan – Curved luxury with rotate reveal */
+.card--pan {
+  border-radius: 12px 2px 12px 2px;
+  border: 1px solid rgba(180, 140, 80, 0.35);
+}
+.card--pan:hover {
+  border-color: var(--gold);
+  box-shadow: 0 30px 65px rgba(0, 0, 0, 0.5), 0 0 30px rgba(214, 165, 92, 0.2);
+  transform: translateY(-8px) rotate(0.5deg);
+}
+.card--pan .elyse-card-image {
+  height: 220px;
+}
+
+/* 6. From The Sea – Ocean wave border animation */
+.card--sea {
+  border-bottom: 3px solid rgba(40, 130, 200, 0.4);
+}
+.card--sea:hover {
+  border-bottom-color: rgba(80, 180, 230, 0.8);
+  box-shadow: 0 34px 75px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(40, 130, 200, 0.18);
+  transform: translateY(-8px);
+}
+.card--sea .elyse-card-image {
+  height: 245px;
+}
+.card--sea .elyse-price {
+  color: #7dd8f0;
+}
+
+/* 7. Steaks – Bold zoom reveal, thick gold border */
+.card--steak {
+  border: 2px solid rgba(180, 100, 20, 0.3);
+}
+.card--steak:hover {
+  border-color: var(--gold);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6), 0 0 50px rgba(214, 165, 92, 0.25);
+  transform: scale(1.03) translateY(-4px);
+}
+.card--steak .elyse-card-image {
+  height: 270px;
+}
+.card--steak .elyse-card-top h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* 8. Pasta Specialities – Rounded premium scale-in */
+.card--pasta {
+  border-radius: 16px;
+  border: 1px solid rgba(220, 180, 100, 0.28);
+}
+.card--pasta:hover {
+  border-color: rgba(240, 200, 120, 0.7);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.48), 0 0 25px rgba(230, 190, 100, 0.15);
+  transform: scale(1.025) translateY(-5px);
+}
+.card--pasta .elyse-card-image {
+  height: 215px;
+  border-radius: 14px 14px 0 0;
+}
+
+/* 9. Vegetarian – Organic leaf-inspired */
+.card--vegetarian {
+  border: 1px solid rgba(60, 160, 80, 0.3);
+  background: linear-gradient(145deg, rgba(4, 22, 8, 0.9), rgba(7, 18, 23, 0.82));
+}
+.card--vegetarian:hover {
+  border-color: rgba(80, 200, 100, 0.6);
+  box-shadow: 0 30px 68px rgba(0, 0, 0, 0.5), 0 0 30px rgba(60, 180, 80, 0.14);
+  transform: translateY(-8px);
+}
+.card--vegetarian .elyse-price {
+  color: #7dcc8a;
+}
+
+/* 10. Salads – Minimal fade + slide luxury */
+.card--salad {
+  border: none;
+  border-top: 1px solid rgba(247, 242, 232, 0.14);
+  border-bottom: 1px solid rgba(214, 165, 92, 0.25);
+  background: linear-gradient(160deg, rgba(10, 22, 28, 0.88), rgba(4, 14, 18, 0.72));
+}
+.card--salad:hover {
+  border-color: rgba(214, 165, 92, 0.6);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+  transform: translateX(-4px) translateY(-6px);
+}
+.card--salad .elyse-card-image {
+  height: 200px;
+}
+
+/* 11. Desserts – Elegant floating motion */
+.card--dessert {
+  border-radius: 0 16px 0 16px;
+  border: 1px solid rgba(240, 160, 180, 0.25);
+  background: linear-gradient(145deg, rgba(18, 8, 14, 0.9), rgba(7, 18, 23, 0.85));
+}
+.card--dessert:hover {
+  border-color: rgba(255, 180, 200, 0.55);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 0 30px rgba(240, 160, 180, 0.12);
+  transform: translateY(-10px);
+}
+.card--dessert .elyse-price {
+  color: #f8bbd9;
+}
+
+/* ── Responsive menu grid */
+@media (max-width: 767px) {
+  .elyse-menu-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .elyse-menu-grid {
+    grid-template-columns: 1fr;
+  }
+  .elyse-card-image {
+    height: 200px !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESERVATION SUCCESS ANIMATION
+══════════════════════════════════════════════════════════════ */
+
+.reservation-success {
+  padding: 40px 28px;
+  text-align: center;
+  border: 1px solid rgba(214, 165, 92, 0.35);
+  background: rgba(7, 18, 23, 0.7);
+  backdrop-filter: blur(18px);
+}
+
+.reservation-success__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 22px;
+  color: var(--black);
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  box-shadow: 0 0 40px rgba(214, 165, 92, 0.45);
+}
+
+.reservation-success h3 {
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  margin-bottom: 14px;
+}
+
+.reservation-success p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+
+/* Reservation field error */
+.res-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-error {
+  border-color: rgba(255, 80, 80, 0.6) !important;
+}
+
+.field-error-msg {
+  color: rgba(255, 120, 120, 0.9);
+  font-size: 0.76rem;
+  padding-left: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CONTACT PAGE MAP
+══════════════════════════════════════════════════════════════ */
+
+.contact-map-embed {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-map-container {
+  flex: 1;
+  min-height: 380px;
+}
+
+.contact-map-container iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  filter: invert(1) hue-rotate(180deg) saturate(0.85) brightness(0.88);
+}
+
+.contact-map-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, rgba(7, 18, 23, 0.95), rgba(2, 13, 18, 0.9));
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.contact-map-info h3 {
+  margin: 0 0 2px;
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+
+.contact-map-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.contact-info-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.contact-info-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  color: var(--black);
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.contact-info-item strong {
+  display: block;
+  color: var(--cream);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.contact-info-item span,
+.contact-info-item a {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+  .contact-grid--page {
+    grid-template-columns: 1fr;
+  }
+  .contact-map-container {
+    min-height: 300px;
+  }
+  .contact-map-container iframe {
+    min-height: 300px;
+  }
+}
+
+/* ── Marquee updated for Elyse */
+.marquee-section {
+  background: linear-gradient(90deg, #02080b, #041012, #02080b);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   WHATSAPP FLOAT BUTTON
+══════════════════════════════════════════════════════════════ */
+
+.elyse-wa-btn {
+  background: linear-gradient(135deg, #25d366, #128c7e) !important;
+  color: #fff !important;
+  position: relative;
+}
+
+.elyse-wa-btn::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s;
+  animation: wa-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes wa-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.38;
+  }
+}
+
+.elyse-wa-btn:hover::before {
+  opacity: 0;
+  animation: none;
+}
+
+.elyse-wa-btn:hover {
+  background: linear-gradient(135deg, #2de673, #15a57f) !important;
+  transform: scale(1.08) translateY(-3px);
+  box-shadow: 0 14px 38px rgba(37, 211, 102, 0.45) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   404 NOT FOUND PAGE
+══════════════════════════════════════════════════════════════ */
+
+.notfound-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: clamp(100px, 15vw, 160px) clamp(20px, 5vw, 60px) clamp(60px, 10vw, 100px);
+  background: var(--black);
+}
+
+.notfound-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.notfound-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+}
+
+.notfound-orb--1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--gold), transparent);
+  top: -120px;
+  left: -120px;
+  animation: orb-drift 12s ease-in-out infinite alternate;
+}
+
+.notfound-orb--2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(214, 165, 92, 0.6), transparent);
+  bottom: -80px;
+  right: -80px;
+  animation: orb-drift 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes orb-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, 30px) scale(1.12); }
+}
+
+.notfound-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  max-width: 660px;
+}
+
+.notfound-number {
+  font-family: var(--display);
+  font-size: clamp(7rem, 20vw, 16rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, var(--gold) 20%, rgba(247, 242, 232, 0.6) 60%, var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.notfound-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px;
+  color: var(--gold);
+  border: 1px solid rgba(214, 165, 92, 0.35);
+  background: rgba(214, 165, 92, 0.08);
+  border-radius: 50%;
+  backdrop-filter: blur(14px);
+}
+
+.notfound-content h1 {
+  margin: 10px 0 16px;
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.notfound-sub {
+  color: var(--muted);
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  line-height: 1.85;
+  margin: 0 auto 36px;
+  max-width: 480px;
+}
+
+.notfound-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+
+.notfound-rule {
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform-origin: center;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ERROR BOUNDARY
+══════════════════════════════════════════════════════════════ */
+
+.error-boundary-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(60px, 10vw, 100px) clamp(20px, 5vw, 60px);
+  background: var(--black);
+  text-align: center;
+}
+
+.error-boundary-content {
+  max-width: 560px;
+}
+
+.error-boundary-icon {
+  font-size: 3.5rem;
+  margin-bottom: 24px;
+}
+
+.error-boundary-stack {
+  padding: 18px 22px;
+  margin: 0 0 24px;
+  border: 1px solid rgba(255, 100, 100, 0.25);
+  background: rgba(255, 50, 50, 0.06);
+  color: rgba(255, 140, 140, 0.85);
+  font-size: 0.75rem;
+  font-family: monospace;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-radius: 4px;
+}
+
+/* ── Gold rule utility */
+.gold-rule {
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin-bottom: 20px;
+  background: var(--gold);
+}
+
+/* ── badge styles for menu cards */
+.badge-category {
+  display: inline-block;
+  padding: 4px 10px;
+  color: var(--black);
+  background: var(--gold);
+  font-family: var(--body);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.badge-popular {
+  display: inline-block;
+  padding: 4px 10px;
+  color: #fff;
+  background: rgba(255, 80, 80, 0.85);
+  font-family: var(--body);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-radius: 2px;
+}
+

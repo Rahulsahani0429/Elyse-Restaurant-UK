@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, Phone, Clock3, Star, Navigation } from "lucide-react";
+import { MapPin, Phone, Clock3, Star, Navigation, ExternalLink } from "lucide-react";
 import { restaurantInfo } from "../data.js";
 import Reveal from "./Reveal.jsx";
 
@@ -8,18 +8,18 @@ function MapSection() {
     <section className="map-section page-section" id="location">
       <Reveal>
         <div className="section-title centered">
-          <p className="eyebrow">Find Us In Siwan</p>
+          <p className="eyebrow">Find Us In Lyndhurst</p>
           <h2>
             Our <em>Location</em>
           </h2>
           <p>
-            Located in Nai Basti, Malviya Nagar, Siwan, Kvell Bakery & Cafe is easy to reach and impossible to forget.
+            Located in the heart of Lyndhurst, Hampshire — Elyse Restaurant is easy to find and impossible to forget.
           </p>
         </div>
       </Reveal>
 
       <div className="map-layout">
-        {/* Google Maps Embed */}
+        {/* Google Maps Embed — 16 High St, Lyndhurst SO43 7BD */}
         <Reveal delay={0.1} className="map-embed-wrapper">
           <motion.div
             className="map-iframe-container"
@@ -28,8 +28,8 @@ function MapSection() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
             <iframe
-              title="Kvell Bakery & Cafe – Google Maps"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114515.15814526685!2d84.28186196232746!3d26.22353381669466!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3992f8a8bb2a2817%3A0xeab50d8ab5b4a07a!2sSiwan%2C%20Bihar!5e0!3m2!1sen!2sin!4v1716278400000!5m2!1sen!2sin"
+              title="Elyse Restaurant – 16 High Street Lyndhurst SO43 7BD"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2512.7834792!2d-1.5787!3d50.8744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4873a1e1c!2s16+High+St%2C+Lyndhurst+SO43+7BD!5e0!3m2!1sen!2suk!4v1716278400000!5m2!1sen!2suk"
               width="100%"
               height="100%"
               style={{ border: 0, display: "block" }}
@@ -55,7 +55,7 @@ function MapSection() {
           <div className="map-info-rating">
             <div className="map-stars">
               {[1, 2, 3, 4, 5].map((s) => (
-                <Star key={s} size={14} fill={s <= 5 ? "var(--gold)" : "none"} color="var(--gold)" />
+                <Star key={s} size={14} fill="var(--gold)" color="var(--gold)" />
               ))}
               <span className="map-rating-val">{restaurantInfo.rating}</span>
             </div>
@@ -73,7 +73,7 @@ function MapSection() {
             </li>
             <li>
               <Clock3 size={16} />
-              <span>{restaurantInfo.openTime}</span>
+              <span>Mon–Fri: 12–3PM · 6–11PM &nbsp;|&nbsp; Sat–Sun: 12–11PM</span>
             </li>
           </ul>
 
@@ -95,12 +95,12 @@ function MapSection() {
               <Navigation size={16} /> Get Directions
             </a>
             <a
-              href={restaurantInfo.reservation}
+              href={restaurantInfo.mapsLink}
               target="_blank"
               rel="noreferrer"
               className="btn btn-outline"
             >
-              Order / Reserve
+              <ExternalLink size={15} /> Open Maps
             </a>
           </div>
         </Reveal>

@@ -1,15 +1,25 @@
 function MarqueeText() {
-  const text = "Authentic Indian Flavours · Tandoori · Fresh Bakery · Curries · Siwan";
+  const segments = [
+    "Luxury Turkish & Mediterranean Fine Dining",
+    "★ 5.0 Rating",
+    "Premium Charcoal Grills",
+    "Fresh Daily Seafood",
+    "Signature Kebabs",
+    "Handcrafted Desserts",
+    "16 High Street · Lyndhurst"
+  ];
+
+  const text = segments.join("  ·  ");
 
   return (
-    <section className="marquee-section" aria-label="Kvell Bakery & Cafe highlights">
+    <section className="marquee-section" aria-label="Elyse Restaurant highlights">
       <div className="marquee-track">
         {[...Array(4)].map((_, index) => (
           <span key={index}>
-            {text.split("Royal Thali").map((part, partIndex) => (
+            {text.split("Signature Kebabs").map((part, partIndex) => (
               <span key={`${index}-${partIndex}`}>
                 {part}
-                {partIndex === 0 && <em>Royal Thali</em>}
+                {partIndex === 0 && <em>Signature Kebabs</em>}
               </span>
             ))}
           </span>
